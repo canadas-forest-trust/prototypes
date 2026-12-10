@@ -214,6 +214,11 @@
   }
 
   .note { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted); margin: 1.25rem 0 0; }
+  @media (max-width: 680px) {
+    #s9 .cols { margin-top: 0.9rem; gap: 0.6rem; }
+    #s9 .card { padding: 0.75rem 0.9rem; }
+    #s9 .note { margin-top: 0.7rem; }
+  }
   .slide--deep .note { color: #9DB0A0; }
 
   .contour { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.45; pointer-events: none; }
@@ -264,7 +269,8 @@
   }
   body.show-notes .notes { display: block; }
   body.show-notes .hint { display: none; }
-  body.show-notes .slide { padding-bottom: clamp(8.5rem, 28vh, 12rem); }
+  body.show-notes .slide { padding-bottom: calc(38vh + 2.5rem); }
+  body.show-notes .note { margin-top: 0.55rem; }
   .notes .k {
     font-family: var(--font-mono);
     font-size: 0.64rem;
@@ -506,22 +512,22 @@
     </div>
   </section>
 
-  <section class="slide" id="s9" data-notes="Trees arrive in several ways and update the forest total. Checkout: Shopify charges and trees are added. Partner reports: the partner submits a count, staff approve it on the quantity queue, and proposed additions wait for confirmation, which can wait until the invoice is paid. Fixed count: staff save a number that is written each period. Do not describe these as interchangeable for the same account, because mixing checkout with a fixed count or partner reports can bill twice.">
+  <section class="slide" id="s9" data-notes="Trees arrive in several ways and update the forest total. Checkout is for a store: Shopify charges and trees are added from the sale. Partner reports are for a partner who does not use checkout. Each month or quarter they report what they sold, and that count is the trees for the period. Staff approve it, which can create the invoice, then confirm the trees. Confirmation can wait until the invoice is paid. Fixed count is for a partner who adds the same number of trees every month or quarter. Staff save that number, and it is added on its own. A fixed count has no invoice. A change starts next period, and trees already added stay. Do not describe these as interchangeable for the same account, because mixing checkout with a fixed count or partner reports can bill twice.">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Trees</span></p>
       <h2 class="reveal">Trees arrive through checkout, a partner count, or a set amount</h2>
       <div class="cols three">
         <div class="card reveal">
           <h3>Checkout</h3>
-          <p>The store charges the partner, and the trees are added to their balance.</p>
+          <p>For a store sale. The store charges for the purchase, and the trees from that sale are added to the partner's balance.</p>
         </div>
         <div class="card reveal">
           <h3>Partner reports</h3>
-          <p>The partner submits a count from the partner site or a link. Staff approve it on the quantity queue. Proposed additions can wait until the invoice is paid.</p>
+          <p>For a partner who does not use checkout. Each month or quarter they report what they sold, and that count is the trees for the period. Staff approve it, which can create the invoice, then confirm the trees. Confirmation can wait until the invoice is paid.</p>
         </div>
         <div class="card reveal">
           <h3>Fixed count</h3>
-          <p>Staff save a number. That count is written each period. A change applies next period. Past additions stay.</p>
+          <p>For a partner who adds the same number of trees every period. Staff save that number, and it is added each month or quarter on its own. A change starts next period. Trees already added stay.</p>
         </div>
       </div>
       <p class="note reveal">One account should use one of these ways of adding trees, so the partner is not charged twice.</p>
