@@ -242,44 +242,7 @@
     display: block;
   }
   .navdots a.active { background: var(--accent); }
-  .hint {
-    position: fixed;
-    left: clamp(0.8rem, 2vw, 1.6rem);
-    bottom: 0.85rem;
-    z-index: 50;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
   @media (max-width: 680px) { .navdots { display: none; } }
-
-  .notes {
-    display: none;
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 80;
-    background: #0E1C14;
-    color: #E6EDE5;
-    padding: 1.1rem 1.4rem 1.3rem;
-    border-top: 1px solid rgba(255,255,255,0.12);
-    max-height: 38vh;
-    overflow: auto;
-  }
-  body.show-notes .notes { display: block; }
-  body.show-notes .hint { display: none; }
-  body.show-notes .slide { padding-bottom: calc(38vh + 2.5rem); }
-  body.show-notes .note { margin-top: 0.55rem; }
-  .notes .k {
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent-soft);
-    margin: 0 0 0.4rem;
-  }
-  .notes p { margin: 0; max-width: 90ch; font-size: 0.95rem; color: #D5E0D6; }
 
   .features {
     display: grid;
@@ -329,11 +292,9 @@
   <a href="#s19" data-dot="21" aria-label="Close"></a>
 </nav>
 
-<p class="hint">N · speaker notes</p>
-
 <div class="deck" id="deck">
 
-  <section class="slide slide--deep" id="s0" data-notes="Say this is a plain update on our technology: why we left Zoho, what staff and partners can do now, and how we want to find the next partner. Then go to the agenda.">
+  <section class="slide slide--deep" id="s0">
     <canvas class="contour" data-contour="ridge" aria-hidden="true"></canvas>
     <div class="inner">
       <p class="eyebrow reveal">Canada's Forest Trust <span class="idx">Technology update · December 2026</span></p>
@@ -342,7 +303,7 @@
     </div>
   </section>
 
-  <section class="slide slide--deep" id="s1" data-notes="Walk the three parts so nobody has to guess the shape of the talk. Part 1 is the move. Part 2 is the work people can do today. Part 3 is finding the next partner.">
+  <section class="slide slide--deep" id="s1">
     <canvas class="contour" data-contour="rings" aria-hidden="true"></canvas>
     <div class="inner">
       <p class="eyebrow reveal">Agenda <span class="idx">Three parts</span></p>
@@ -355,7 +316,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s2" data-notes="Part 1. Explain Zoho in everyday words: it was the place we kept partner, forest, and project information. Setting up one partner meant filling in five separate screens, by hand, in a set order. The system did not check the work. Do not quote a license cost. If asked about leftovers: the main information has moved; leftover imported files are cleanup.">
+  <section class="slide" id="s2">
     <div class="inner">
       <p class="eyebrow reveal">Part 1 · Why we left Zoho <span class="idx">1 of 3</span></p>
       <h2 class="reveal">Partner information lived in Zoho, and setup was done by hand</h2>
@@ -381,7 +342,7 @@
     </div>
   </section>
 
-  <section class="slide slide--deep" id="s3" data-notes="Say where the information lives now, without technical detail. Staff use the admin site. Partners use the partner site, called the Hub. Both are part of one system that we run, hosted in Canada. Name the website addresses only if someone asks where to look.">
+  <section class="slide slide--deep" id="s3">
     <canvas class="contour" data-contour="rings" aria-hidden="true"></canvas>
     <div class="inner">
       <p class="eyebrow reveal">Part 1 · Why we left Zoho <span class="idx">2 of 3</span></p>
@@ -401,7 +362,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s4" data-notes="Compare the old setup with the new one. We review a possible partner first. If they are a fit, staff create the account and invite the contact. The partner adds a logo and a colour, then arrives at their forest page.">
+  <section class="slide" id="s4">
     <div class="inner">
       <p class="eyebrow reveal">Part 1 · Why we left Zoho <span class="idx">3 of 3</span></p>
       <h2 class="reveal">A new partner now follows one clear path</h2>
@@ -435,7 +396,7 @@
     </div>
   </section>
 
-  <section class="slide slide--deep" id="s5" data-notes="Part 2. Say the next slides name what was built after the move: agreements, campaigns, fundraisers, gifting, certificates, the partner site, and the staff tools.">
+  <section class="slide slide--deep" id="s5">
     <canvas class="contour" data-contour="ridge" aria-hidden="true"></canvas>
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built</p>
@@ -444,7 +405,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s6" data-notes="This is the map. Name each item, then the following slides explain them. Do not skip agreements, campaigns, fundraisers, gifting, Shopify, or the public APIs if someone asks what was built.">
+  <section class="slide" id="s6">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">The map</span></p>
       <h2 class="reveal">These are the tools staff and partners use now</h2>
@@ -464,7 +425,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s7" data-notes="Leads are possible partners. Staff move them along, convert a fit into an account, and invite contacts. Outreach is where staff find companies, draft emails, and send them. Tasks are reminders and follow-ups. Converting a lead also prepares the partner folder and onboarding tasks.">
+  <section class="slide" id="s7">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Starting a partner</span></p>
       <h2 class="reveal">Leads, outreach, and tasks are how a new partner begins</h2>
@@ -486,7 +447,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s8" data-notes="Agreements live on the account, under Commercial. Staff draft from a template, from scratch, or by uploading a PDF. The client opens a link and signs. Staff then apply the agreement, which writes dates and what the partner is entitled to. An agreement is not a tree purchase. A renewal is a new version.">
+  <section class="slide" id="s8">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Agreements</span></p>
       <h2 class="reveal">An agreement is drafted, signed, and then applied to the partner</h2>
@@ -512,7 +473,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s9" data-notes="Trees arrive in several ways and update the forest total. Checkout is for a store: Shopify charges and trees are added from the sale. Partner reports are for a partner who does not use checkout. Each month or quarter they report what they sold, and that count is the trees for the period. Staff approve it, which can create the invoice, then confirm the trees. Confirmation can wait until the invoice is paid. Fixed count is for a partner who adds the same number of trees every month or quarter. Staff save that number, and it is added on its own. A fixed count has no invoice. A change starts next period, and trees already added stay. Do not describe these as interchangeable for the same account, because mixing checkout with a fixed count or partner reports can bill twice.">
+  <section class="slide" id="s9">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Trees</span></p>
       <h2 class="reveal">Trees arrive through checkout, a partner count, or a set amount</h2>
@@ -534,7 +495,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s9b" data-notes="Shopify is a store connection. The merchant installs the app and signs in to the Smart Forest Portal to link the store. A technical user can paste an API key under Advanced. Trees can appear on the product page, in the cart, and in Point of Sale. An order records the trees for that partner, and Shopify charges the store for them. A refund can reverse those trees. The store stays on Shopify.">
+  <section class="slide" id="s9b">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Shopify</span></p>
       <h2 class="reveal">A Shopify store can add trees when a customer buys</h2>
@@ -556,7 +517,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s9c" data-notes="Public APIs let another system talk to ours at api.canadasforesttrust.ca. A partner admin can create a key in settings for a custom integration. That system can send a tree contribution. Shopify uses the public API with its own key. Public pages load a campaign, a fundraiser, a gift card, an agreement to sign, a certificate form, or a sales report without a staff login. A published forest dashboard can be shown on another site.">
+  <section class="slide" id="s9c">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Public APIs</span></p>
       <h2 class="reveal">Public APIs let other systems send trees, and let public pages open without a staff login</h2>
@@ -577,7 +538,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s10" data-notes="Campaigns are public pages a partner publishes from Showcase Your Impact. Anyone with the link can pay, and the trees go to that forest. The partner can set a price, see a live counter, and put a counter on their own site. Fundraisers are public pages with a goal. Staff can see both from the admin site.">
+  <section class="slide" id="s10">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Public pages</span></p>
       <h2 class="reveal">Campaigns and fundraisers let the public pay for trees</h2>
@@ -604,7 +565,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s11" data-notes="Gifting is for a partner admin, when staff have turned it on. They buy extra trees for an occasion, pay, and the recipient gets an email card and a PDF certificate. Those trees are added. They do not reduce the trees available for certificates. A certificate is different: the partner issues a PDF from trees already allocated. No payment, no new trees. Staff see issued certificates and gift orders in CRM.">
+  <section class="slide" id="s11">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Gifts and certificates</span></p>
       <h2 class="reveal">Gifting buys new trees. A certificate uses trees the partner already has</h2>
@@ -632,7 +593,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s12" data-notes="The partner site is what the partner sees. Our Forest shows their forest. Forest detail shows the place, species, and photos. Learning Centre has articles and questions. Marketing Assets are files they can use. Showcase Your Impact is where they set up the public page. My Organization holds their logo and colour. The site is in English and French. Staff can open the partner site as that partner when they need to help.">
+  <section class="slide" id="s12">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Partner site</span></p>
       <h2 class="reveal">The partner site is where a partner sees and shares their forest</h2>
@@ -647,7 +608,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s13" data-notes="Staff tools around the partner: accounts and contacts, files including Drive and issued PDFs, meetings linked from Google Calendar, email and agreement templates, pipeline scorecard, Smart Forests, planting projects and species, programs and product lines, equivalency and carbon curves, Learning Centre content, and staff access.">
+  <section class="slide" id="s13">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Staff tools</span></p>
       <h2 class="reveal">Staff also have the records, files, and planting details behind each partner</h2>
@@ -665,7 +626,7 @@
     </div>
   </section>
 
-  <section class="slide slide--deep" id="s14" data-notes="Part 3. Say the next step is practical: we can find a company today, and we often still do not know which person to contact. The work is sometimes called people search. Do not name a vendor.">
+  <section class="slide slide--deep" id="s14">
     <canvas class="contour" data-contour="rings" aria-hidden="true"></canvas>
     <div class="inner">
       <p class="eyebrow reveal">Part 3 · What comes next</p>
@@ -674,7 +635,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s15" data-notes="Describe today’s outreach tools without jargon. Staff can search by industry and place, look at the company website, and start a possible partner. Words about climate on a website are only a hint. A quiet website does not mean the company is a poor fit. A contact sometimes appears on the website. Often there is still no person to write to.">
+  <section class="slide" id="s15">
     <div class="inner">
       <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">Today</span></p>
       <h2 class="reveal">Today, staff can find companies that might become partners</h2>
@@ -696,7 +657,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s16" data-notes="Describe the next capability in plain language: find companies that fit, find the person who makes the decision, and find a work email that actually works. The cost is for a found email. This describes the work. It is not a decision to buy a particular service.">
+  <section class="slide" id="s16">
     <div class="inner">
       <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">Finding the person</span></p>
       <h2 class="reveal">Next, find the company, the right person, and an email that works</h2>
@@ -720,7 +681,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s17" data-notes="Explain timing. A website that mentions climate is useful, but it does not say why to write this week. A company that is hiring, has just raised money, or has launched something new gives staff a reason to write now. A quiet website can still be the right company.">
+  <section class="slide" id="s17">
     <div class="inner">
       <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">When to write</span></p>
       <h2 class="reveal">Write when something has just changed at the company</h2>
@@ -746,7 +707,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s18" data-notes="Say where a found person would go. They would appear in the outreach list staff already use, become a possible partner, and get a draft email. Staff still choose who to contact. This would not be a separate tool.">
+  <section class="slide" id="s18">
     <div class="inner">
       <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">Where it goes</span></p>
       <h2 class="reveal">New contacts would go into the outreach list staff already use</h2>
@@ -763,7 +724,7 @@
     </div>
   </section>
 
-  <section class="slide slide--deep" id="s19" data-notes="Close by repeating the three parts in plain language, then stop. We left Zoho. Staff and partners can run the work in our own system. Next, we want to find the right person to contact. Do not add dates.">
+  <section class="slide slide--deep" id="s19">
     <canvas class="contour" data-contour="ridge" aria-hidden="true"></canvas>
     <div class="inner">
       <p class="eyebrow reveal">Close</p>
@@ -773,29 +734,16 @@
 
 </div>
 
-<aside class="notes" id="notes" aria-live="polite">
-  <p class="k" id="notes-k">Speaker notes</p>
-  <p id="notes-body"></p>
-</aside>
-
 <script>
   const deck = document.getElementById("deck");
   const slides = Array.from(document.querySelectorAll(".slide"));
   const dots = Array.from(document.querySelectorAll(".navdots a"));
-  const notesBody = document.getElementById("notes-body");
-  const notesK = document.getElementById("notes-k");
 
   function currentIndex() {
     const y = deck.scrollTop + deck.clientHeight * 0.4;
     let idx = 0;
     slides.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
     return idx;
-  }
-
-  function showNotes() {
-    const i = currentIndex();
-    notesK.textContent = "Speaker notes · slide " + (i + 1) + " of " + slides.length;
-    notesBody.textContent = slides[i].dataset.notes || "";
   }
 
   const io = new IntersectionObserver((entries) => {
@@ -811,7 +759,6 @@
       if (!e.isIntersecting) return;
       const idx = slides.indexOf(e.target);
       dots.forEach((d) => d.classList.toggle("active", Number(d.dataset.dot) === idx));
-      if (document.body.classList.contains("show-notes")) showNotes();
     });
   }, { threshold: 0.55, root: deck });
   slides.forEach((s) => navIo.observe(s));
@@ -822,11 +769,6 @@
   }
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "n" || e.key === "N") {
-      document.body.classList.toggle("show-notes");
-      showNotes();
-      return;
-    }
     if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
       e.preventDefault();
       go(1);
