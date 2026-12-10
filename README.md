@@ -13,3 +13,4 @@ Each POC lives in its own folder and is reachable at:
 - [staff-portal](https://canadas-forest-trust.github.io/prototypes/staff-portal/) — Staff portal briefing (flows, where to click)
 - [technology](https://canadas-forest-trust.github.io/prototypes/technology/) — Technology update: leaving Zoho, what was built, and what comes next
 - [ottawa-smart-forest-certificate](https://canadas-forest-trust.github.io/prototypes/ottawa-smart-forest-certificate/) — Smart Forest certificate design directions
+- [outreach-assist](https://canadas-forest-trust.github.io/prototypes/outreach-assist/) — Outreach assist sample (lookup → dossier → approve → follow-up task)
