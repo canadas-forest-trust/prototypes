@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology — Canada's Forest Trust</title>
+<style>
+  :root {
+    --ground: #E9EDE3;
+    --paper: #F4F6EF;
+    --text: #1C2B20;
+    --muted: #5B6B5C;
+    --accent: #2E6B43;
+    --accent-soft: #4A8C5F;
+    --amber: #C2773C;
+    --ink-deep: #14271B;
+    --line: #C7D0C0;
+    --maxw: 1120px;
+    --font-display: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+  }
+
+  .deck {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+  }
+
+  .slide {
+    position: relative;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 5.5vw, 5rem) clamp(1.4rem, 6.5vw, 6.5rem);
+    overflow: hidden;
+  }
+
+  .inner { width: 100%; max-width: var(--maxw); margin: 0 auto; position: relative; z-index: 2; }
+
+  .slide--deep { background: var(--ink-deep); color: #E6EDE5; }
+  .slide--deep .eyebrow { color: var(--accent-soft); }
+  .slide--deep .muted, .slide--deep .lede { color: #B7C7B9; }
+  .slide--deep .rule { background: rgba(255,255,255,0.14); }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .eyebrow .idx { color: var(--muted); }
+  .slide--deep .eyebrow .idx { color: #7E9082; }
+
+  h1, h2 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; margin: 0; }
+  h1 { font-size: clamp(2.5rem, 7.6vw, 5.6rem); }
+  h2 { font-size: clamp(1.9rem, 4.8vw, 3.5rem); }
+
+  .lede { font-size: clamp(1.05rem, 1.9vw, 1.35rem); color: var(--muted); max-width: 52ch; margin: 1.15rem 0 0; }
+  h2 { font-size: clamp(1.7rem, 4.2vw, 3.05rem); line-height: 1.08; }
+  .card p, .card li { font-size: 1.02rem; line-height: 1.4; }
+  .agenda { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+  .agenda li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.9rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .agenda .n { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; color: var(--accent-soft); }
+  .agenda b { display: block; font-size: 1.15rem; }
+  .agenda span { display: block; color: #B7C7B9; margin-top: 0.15rem; }
+  .accent-text { color: var(--accent); }
+  .slide--deep .accent-text { color: var(--accent-soft); }
+  .amber-text { color: var(--amber); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.8rem; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.68rem;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 2px;
+    color: #C3D2C5;
+  }
+
+  .cols { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.8rem; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 1fr 1fr; gap: 1.3rem; } }
+  .cols.three { grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .cols.three { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1.25rem 1.35rem;
+  }
+  .slide--deep .card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); }
+  .card h3 {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin: 0 0 0.85rem;
+    color: var(--accent);
+  }
+  .card.is-was h3 { color: var(--amber); }
+  .card ul { margin: 0; padding-left: 1.05rem; }
+  .card li { margin-bottom: 0.48rem; }
+  .card p { margin: 0; color: var(--muted); }
+  .slide--deep .card p, .slide--deep .card li { color: #D7E0D8; }
+
+  .path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.55rem;
+    margin-top: 1.7rem;
+  }
+  .step {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    min-width: 8.5rem;
+    flex: 1 1 8.5rem;
+  }
+  .step b { display: block; font-size: 1.02rem; letter-spacing: -0.02em; }
+  .step span { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 0.2rem; }
+  .arrow {
+    align-self: center;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+  .flow .arrow { font-size: 1.8rem; }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    margin-top: 1.6rem;
+  }
+  @media (min-width: 800px) {
+    .flow { grid-template-columns: 1.15fr auto 0.9fr; align-items: center; }
+  }
+  .sources { display: grid; gap: 0.55rem; }
+  .source {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.7rem 0.9rem;
+  }
+  .source b { display: block; font-size: 0.98rem; }
+  .source span { color: var(--muted); font-size: 0.82rem; }
+  .ledger {
+    background: var(--ink-deep);
+    color: #E6EDE5;
+    border-radius: 4px;
+    padding: 1.35rem 1.3rem;
+    min-height: 9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .ledger .k {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin-bottom: 0.45rem;
+  }
+  .ledger strong { font-family: var(--font-display); font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1; }
+  .ledger p { margin: 0.55rem 0 0; color: #B7C7B9; font-size: 0.92rem; }
+
+  .triple { display: grid; gap: 0.7rem; margin-top: 1.7rem; }
+  @media (min-width: 760px) { .triple { grid-template-columns: repeat(3, 1fr); } }
+  .triple .card .n {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.55rem;
+  }
+  .triple .card strong { display: block; font-size: 1.15rem; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+
+  .homes { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.5rem; }
+  .home {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    padding: 0.55rem 0.8rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+  }
+
+  .note { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted); margin: 1.25rem 0 0; }
+  .slide--deep .note { color: #9DB0A0; }
+
+  .contour { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.45; pointer-events: none; }
+
+  .navdots {
+    position: fixed;
+    right: clamp(0.7rem, 2vw, 1.6rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .navdots a {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: transparent;
+    display: block;
+  }
+  .navdots a.active { background: var(--accent); }
+  .hint {
+    position: fixed;
+    left: clamp(0.8rem, 2vw, 1.6rem);
+    bottom: 0.85rem;
+    z-index: 50;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (max-width: 680px) { .navdots { display: none; } }
+
+  .notes {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 80;
+    background: #0E1C14;
+    color: #E6EDE5;
+    padding: 1.1rem 1.4rem 1.3rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    max-height: 38vh;
+    overflow: auto;
+  }
+  body.show-notes .notes { display: block; }
+  body.show-notes .hint { display: none; }
+  body.show-notes .slide { padding-bottom: clamp(8.5rem, 28vh, 12rem); }
+  .notes .k {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin: 0 0 0.4rem;
+  }
+  .notes p { margin: 0; max-width: 90ch; font-size: 0.95rem; color: #D5E0D6; }
+
+  .features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    margin-top: 1.15rem;
+  }
+  @media (min-width: 760px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .features .card { padding: 0.8rem 0.95rem; }
+  .features .card h3 { margin-bottom: 0.3rem; }
+  .features .card p { font-size: 0.92rem; }
+
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<nav class="navdots" aria-label="Slide navigation">
+  <a href="#s0" data-dot="0" class="active" aria-label="Title"></a>
+  <a href="#s1" data-dot="1" aria-label="Agenda"></a>
+  <a href="#s2" data-dot="2" aria-label="Why we left Zoho"></a>
+  <a href="#s3" data-dot="3" aria-label="Where records live now"></a>
+  <a href="#s4" data-dot="4" aria-label="How a partner starts"></a>
+  <a href="#s5" data-dot="5" aria-label="What we have built"></a>
+  <a href="#s6" data-dot="6" aria-label="Map of what was built"></a>
+  <a href="#s7" data-dot="7" aria-label="Leads and outreach"></a>
+  <a href="#s8" data-dot="8" aria-label="Agreements"></a>
+  <a href="#s9" data-dot="9" aria-label="How trees arrive"></a>
+  <a href="#s10" data-dot="10" aria-label="Campaigns and fundraisers"></a>
+  <a href="#s11" data-dot="11" aria-label="Gifting and certificates"></a>
+  <a href="#s12" data-dot="12" aria-label="The partner site"></a>
+  <a href="#s13" data-dot="13" aria-label="Staff tools"></a>
+  <a href="#s14" data-dot="14" aria-label="What comes next"></a>
+  <a href="#s15" data-dot="15" aria-label="Finding companies today"></a>
+  <a href="#s16" data-dot="16" aria-label="Finding the right person"></a>
+  <a href="#s17" data-dot="17" aria-label="When to write"></a>
+  <a href="#s18" data-dot="18" aria-label="Where new contacts go"></a>
+  <a href="#s19" data-dot="19" aria-label="Close"></a>
+</nav>
+
+<p class="hint">N · speaker notes</p>
+
+<div class="deck" id="deck">
+
+  <section class="slide slide--deep" id="s0" data-notes="Say this is a plain update on our technology: why we left Zoho, what staff and partners can do now, and how we want to find the next partner. Then go to the agenda.">
+    <canvas class="contour" data-contour="ridge" aria-hidden="true"></canvas>
+    <div class="inner">
+      <p class="eyebrow reveal">Canada's Forest Trust <span class="idx">Technology update · December 2026</span></p>
+      <h1 class="reveal">How we run our work<br><span class="accent-text">after leaving Zoho</span></h1>
+      <p class="lede reveal">A plain update for the whole team. Where partner information used to live, what people can do now, and what we want to do next.</p>
+    </div>
+  </section>
+
+  <section class="slide slide--deep" id="s1" data-notes="Walk the three parts so nobody has to guess the shape of the talk. Part 1 is the move. Part 2 is the work people can do today. Part 3 is finding the next partner.">
+    <canvas class="contour" data-contour="rings" aria-hidden="true"></canvas>
+    <div class="inner">
+      <p class="eyebrow reveal">Agenda <span class="idx">Three parts</span></p>
+      <h2 class="reveal">What this update covers</h2>
+      <ol class="agenda reveal">
+        <li><span class="n">1</span><div><b>Why we left Zoho</b><span>Partner information lived in Zoho, and setting up a partner was slow and easy to get wrong.</span></div></li>
+        <li><span class="n">2</span><div><b>What we have built</b><span>Agreements, campaigns, fundraisers, gifting, certificates, the partner site, and the staff tools around them.</span></div></li>
+        <li><span class="n">3</span><div><b>What comes next</b><span>We can find a company today. Next, we want to find the right person to contact, and know when to write.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" id="s2" data-notes="Part 1. Explain Zoho in everyday words: it was the place we kept partner, forest, and project information. Setting up one partner meant filling in five separate screens, by hand, in a set order. The system did not check the work. Do not quote a license cost. If asked about leftovers: the main information has moved; leftover imported files are cleanup.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 1 · Why we left Zoho <span class="idx">1 of 3</span></p>
+      <h2 class="reveal">Partner information lived in Zoho, and setup was done by hand</h2>
+      <p class="lede reveal">Zoho was where we kept details about partners, forests, and planting projects. Staff typed those details into separate screens.</p>
+      <div class="cols">
+        <div class="card is-was reveal">
+          <h3>Setting up one partner</h3>
+          <ul>
+            <li>Staff filled in five separate screens</li>
+            <li>The screens had to be done in a set order</li>
+            <li>The system did not check for mistakes</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Why that was a problem</h3>
+          <ul>
+            <li>A wrong entry could stay unnoticed</li>
+            <li>Only some staff knew the full sequence</li>
+            <li>Partner details were not connected to the partner’s own site</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide slide--deep" id="s3" data-notes="Say where the information lives now, without technical detail. Staff use the admin site. Partners use the partner site, called the Hub. Both are part of one system that we run, hosted in Canada. Name the website addresses only if someone asks where to look.">
+    <canvas class="contour" data-contour="rings" aria-hidden="true"></canvas>
+    <div class="inner">
+      <p class="eyebrow reveal">Part 1 · Why we left Zoho <span class="idx">2 of 3</span></p>
+      <h2 class="reveal">Partner information now lives in our own system</h2>
+      <p class="lede reveal">Staff and partners use the same system. We run it ourselves, and it is hosted in Canada.</p>
+      <div class="cols">
+        <div class="card reveal">
+          <h3>For staff</h3>
+          <p>The admin site is where staff manage partners, trees, and day-to-day work.</p>
+        </div>
+        <div class="card reveal">
+          <h3>For partners</h3>
+          <p>The partner site, called the Hub, is where a partner sees their forest and their impact.</p>
+        </div>
+      </div>
+      <p class="note reveal">The main information has moved. Leftover imported files are cleanup.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s4" data-notes="Compare the old setup with the new one. We review a possible partner first. If they are a fit, staff create the account and invite the contact. The partner adds a logo and a colour, then arrives at their forest page.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 1 · Why we left Zoho <span class="idx">3 of 3</span></p>
+      <h2 class="reveal">A new partner now follows one clear path</h2>
+      <div class="cols">
+        <div class="card is-was reveal">
+          <h3>Before</h3>
+          <ul>
+            <li>Staff typed the same partner into five screens</li>
+            <li>The screens had to be completed in order</li>
+            <li>A half-finished setup could still look saved</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Now</h3>
+          <ul>
+            <li>Staff review a possible partner</li>
+            <li>If they are a fit, staff create the account and send an invite</li>
+            <li>The partner adds a logo and a colour, then sees their forest</li>
+          </ul>
+        </div>
+      </div>
+      <div class="path reveal" aria-label="How a new partner starts">
+        <div class="step"><b>1. Review</b><span>Is this partner a fit?</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>2. Create account</b><span>Staff set them up</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>3. Invite</b><span>The contact gets a link</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>4. Partner site</b><span>They see their forest</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide slide--deep" id="s5" data-notes="Part 2. Say the next slides name what was built after the move: agreements, campaigns, fundraisers, gifting, certificates, the partner site, and the staff tools.">
+    <canvas class="contour" data-contour="ridge" aria-hidden="true"></canvas>
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built</p>
+      <h2 class="reveal">The new system is the work itself, not only a new place to store records</h2>
+      <p class="lede reveal">Staff and partners now use it for agreements, public pages, gifts, certificates, and day-to-day follow-up.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s6" data-notes="This is the map. Name each item, then the following slides explain them. Do not skip agreements, campaigns, fundraisers, or gifting if someone asks what was built.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">The map</span></p>
+      <h2 class="reveal">These are the tools staff and partners use now</h2>
+      <div class="features">
+        <div class="card reveal"><h3>Leads and outreach</h3><p>Find a possible partner, write to them, and turn them into an account.</p></div>
+        <div class="card reveal"><h3>Agreements</h3><p>Draft, send for signature, and apply the signed terms to the partner.</p></div>
+        <div class="card reveal"><h3>Trees</h3><p>Store purchases, partner counts, set amounts, and proposed additions.</p></div>
+        <div class="card reveal"><h3>Campaigns</h3><p>Showcase Your Impact: a public page where people can pay for trees.</p></div>
+        <div class="card reveal"><h3>Fundraisers</h3><p>A public page with a goal, so supporters can see progress.</p></div>
+        <div class="card reveal"><h3>Gifting</h3><p>A partner admin can buy extra trees as a gift, with a card and certificate.</p></div>
+        <div class="card reveal"><h3>Certificates</h3><p>A partner can issue a PDF that uses trees they already have.</p></div>
+        <div class="card reveal"><h3>Partner site</h3><p>Our Forest, Learning Centre, Marketing Assets, and organization settings.</p></div>
+        <div class="card reveal"><h3>Staff follow-up</h3><p>Tasks, meetings, email templates, files, forests, and programs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s7" data-notes="Leads are possible partners. Staff move them along, convert a fit into an account, and invite contacts. Outreach is where staff find companies, draft emails, and send them. Tasks are reminders and follow-ups. Converting a lead also prepares the partner folder and onboarding tasks.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Starting a partner</span></p>
+      <h2 class="reveal">Leads, outreach, and tasks are how a new partner begins</h2>
+      <div class="cols three">
+        <div class="card reveal">
+          <h3>Leads</h3>
+          <p>Staff track a possible partner, then convert a fit into an account and invite the contacts.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Outreach</h3>
+          <p>Staff can import companies, find possible partners, draft an email, and send it.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Tasks</h3>
+          <p>Reminders and follow-ups stay with the work, including onboarding steps after a lead becomes an account.</p>
+        </div>
+      </div>
+      <p class="lede reveal">A partner can have more than one forest. They switch forests, and the page follows the one they selected. A partner can also belong to more than one program.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s8" data-notes="Agreements live on the account, under Commercial. Staff draft from a template, from scratch, or by uploading a PDF. The client opens a link and signs. Staff then apply the agreement, which writes dates and what the partner is entitled to. An agreement is not a tree purchase. A renewal is a new version.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Agreements</span></p>
+      <h2 class="reveal">An agreement is drafted, signed, and then applied to the partner</h2>
+      <div class="path reveal">
+        <div class="step"><b>1. Draft</b><span>From a template, from scratch, or from an uploaded PDF</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>2. Sign</b><span>The client opens a link and signs</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>3. Apply</b><span>Staff apply it to the account</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>4. On the account</b><span>Dates and entitlements are written</span></div>
+      </div>
+      <div class="cols">
+        <div class="card reveal">
+          <h3>What it records</h3>
+          <p>The commercial terms of the partnership, including dates and what the partner is entitled to.</p>
+        </div>
+        <div class="card reveal">
+          <h3>What it is not</h3>
+          <p>Signing an agreement does not buy trees. A renewal is saved as a new version.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s9" data-notes="Trees arrive in several ways and update the forest total. Checkout: Shopify charges and trees are added. Partner reports: the partner submits a count, staff approve it on the quantity queue, and proposed additions wait for confirmation, which can wait until the invoice is paid. Fixed count: staff save a number that is written each period. Do not describe these as interchangeable for the same account, because mixing checkout with a fixed count or partner reports can bill twice.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Trees</span></p>
+      <h2 class="reveal">Trees arrive through checkout, a partner count, or a set amount</h2>
+      <div class="cols three">
+        <div class="card reveal">
+          <h3>Checkout</h3>
+          <p>The store charges the partner, and the trees are added to their balance.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Partner reports</h3>
+          <p>The partner submits a count from the partner site or a link. Staff approve it on the quantity queue. Proposed additions can wait until the invoice is paid.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Fixed count</h3>
+          <p>Staff save a number. That count is written each period. A change applies next period. Past additions stay.</p>
+        </div>
+      </div>
+      <p class="note reveal">One account should use one of these ways of adding trees, so the partner is not charged twice.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s10" data-notes="Campaigns are public pages a partner publishes from Showcase Your Impact. Anyone with the link can pay, and the trees go to that forest. The partner can set a price, see a live counter, and put a counter on their own site. Fundraisers are public pages with a goal. Staff can see both from the admin site.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Public pages</span></p>
+      <h2 class="reveal">Campaigns and fundraisers let the public pay for trees</h2>
+      <div class="cols">
+        <div class="card reveal">
+          <h3>Campaigns · Showcase Your Impact</h3>
+          <ul>
+            <li>The partner publishes a public page</li>
+            <li>Anyone with the link can pay for trees</li>
+            <li>The trees are added to that forest</li>
+            <li>The partner can show a live counter, including on their own site</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Fundraisers</h3>
+          <ul>
+            <li>A public page with a goal</li>
+            <li>Supporters can see progress toward that goal</li>
+            <li>Payment adds trees, the same way a campaign does</li>
+            <li>Staff can see fundraisers from the admin site</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s11" data-notes="Gifting is for a partner admin, when staff have turned it on. They buy extra trees for an occasion, pay, and the recipient gets an email card and a PDF certificate. Those trees are added. They do not reduce the trees available for certificates. A certificate is different: the partner issues a PDF from trees already allocated. No payment, no new trees. Staff see issued certificates and gift orders in CRM.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Gifts and certificates</span></p>
+      <h2 class="reveal">Gifting buys new trees. A certificate uses trees the partner already has</h2>
+      <div class="cols">
+        <div class="card reveal">
+          <h3>Gifting</h3>
+          <ul>
+            <li>Staff turn it on for that partner</li>
+            <li>A partner admin buys extra trees for an occasion</li>
+            <li>They pay on our site</li>
+            <li>The recipient receives an email card and a PDF certificate</li>
+            <li>Staff see the orders under Gifting</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>Certificates</h3>
+          <ul>
+            <li>The partner issues a PDF from remaining allocated trees</li>
+            <li>There is no payment, and no new trees are added</li>
+            <li>If too few trees remain, the form does not issue the certificate</li>
+            <li>Staff see issued certificates in the certificate log</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s12" data-notes="The partner site is what the partner sees. Our Forest shows their forest. Forest detail shows the place, species, and photos. Learning Centre has articles and questions. Marketing Assets are files they can use. Showcase Your Impact is where they set up the public page. My Organization holds their logo and colour. The site is in English and French. Staff can open the partner site as that partner when they need to help.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Partner site</span></p>
+      <h2 class="reveal">The partner site is where a partner sees and shares their forest</h2>
+      <div class="features">
+        <div class="card reveal"><h3>Our Forest</h3><p>The partner sees their trees, impact, and forest. A forest page shows the place, the species, and photos.</p></div>
+        <div class="card reveal"><h3>Learning Centre</h3><p>Articles, videos, resources, and short questions.</p></div>
+        <div class="card reveal"><h3>Marketing Assets</h3><p>Branded files the partner can download and use.</p></div>
+        <div class="card reveal"><h3>Showcase Your Impact</h3><p>The partner sets up the public campaign page and a live counter.</p></div>
+        <div class="card reveal"><h3>My Organization</h3><p>The partner keeps their logo, colour, and organization details.</p></div>
+        <div class="card reveal"><h3>English and French</h3><p>The partner site is available in both languages. Staff can open it as the partner when helping.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s13" data-notes="Staff tools around the partner: accounts and contacts, files including Drive and issued PDFs, meetings linked from Google Calendar, email and agreement templates, pipeline scorecard, Smart Forests, planting projects and species, programs and product lines, equivalency and carbon curves, Learning Centre content, and staff access.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Staff tools</span></p>
+      <h2 class="reveal">Staff also have the records, files, and planting details behind each partner</h2>
+      <div class="features">
+        <div class="card reveal"><h3>Accounts and contacts</h3><p>The partner record, health, trees, and the people who can sign in.</p></div>
+        <div class="card reveal"><h3>Files</h3><p>Shared folders, issued PDFs, and leftover imported files that can be moved into Drive.</p></div>
+        <div class="card reveal"><h3>Meetings</h3><p>Calendar events can be linked to the partner or the lead.</p></div>
+        <div class="card reveal"><h3>Templates</h3><p>Email, agreement, and workstream templates, including onboarding and renewal.</p></div>
+        <div class="card reveal"><h3>Pipeline scorecard</h3><p>This year’s open, won, and lost leads, and why a lead was lost.</p></div>
+        <div class="card reveal"><h3>Forests and programs</h3><p>Smart Forests, planting sites, tree species, programs, and product lines.</p></div>
+        <div class="card reveal"><h3>Impact figures</h3><p>Equivalency figures and carbon curves used to explain impact.</p></div>
+        <div class="card reveal"><h3>Learning content</h3><p>Staff edit Learning Centre and marketing content.</p></div>
+        <div class="card reveal"><h3>Staff access</h3><p>Who on the team can use the admin site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide slide--deep" id="s14" data-notes="Part 3. Say the next step is practical: we can find a company today, and we often still do not know which person to contact. The work is sometimes called people search. Do not name a vendor.">
+    <canvas class="contour" data-contour="rings" aria-hidden="true"></canvas>
+    <div class="inner">
+      <p class="eyebrow reveal">Part 3 · What comes next</p>
+      <h2 class="reveal">Next, we want to find the right person to contact</h2>
+      <p class="lede reveal">Today we can find a company that might become a partner. We often still do not know who to write to.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s15" data-notes="Describe today’s outreach tools without jargon. Staff can search by industry and place, look at the company website, and start a possible partner. Words about climate on a website are only a hint. A quiet website does not mean the company is a poor fit. A contact sometimes appears on the website. Often there is still no person to write to.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">Today</span></p>
+      <h2 class="reveal">Today, staff can find companies that might become partners</h2>
+      <p class="lede reveal">That search is useful. It often still leaves staff with a company name, and no person to contact.</p>
+      <div class="cols three">
+        <div class="card reveal">
+          <h3>Search</h3>
+          <p>Staff can search by industry and place, and look at the company’s public website.</p>
+        </div>
+        <div class="card reveal">
+          <h3>A hint, not a decision</h3>
+          <p>Words about climate on the website are only a hint. Staff still decide who to contact.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Start a conversation</h3>
+          <p>A company staff want to pursue can become a possible partner, with a draft email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s16" data-notes="Describe the next capability in plain language: find companies that fit, find the person who makes the decision, and find a work email that actually works. The cost is for a found email. This describes the work. It is not a decision to buy a particular service.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">Finding the person</span></p>
+      <h2 class="reveal">Next, find the company, the right person, and an email that works</h2>
+      <div class="triple">
+        <div class="card reveal">
+          <div class="n">1</div>
+          <strong>Companies that fit</strong>
+          <p class="muted">Start with companies we would actually want to contact.</p>
+        </div>
+        <div class="card reveal">
+          <div class="n">2</div>
+          <strong>The person who decides</strong>
+          <p class="muted">A name and a role, rather than a general company inbox.</p>
+        </div>
+        <div class="card reveal">
+          <div class="n">3</div>
+          <strong>A work email that works</strong>
+          <p class="muted">We pay only when an email is found.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s17" data-notes="Explain timing. A website that mentions climate is useful, but it does not say why to write this week. A company that is hiring, has just raised money, or has launched something new gives staff a reason to write now. A quiet website can still be the right company.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">When to write</span></p>
+      <h2 class="reveal">Write when something has just changed at the company</h2>
+      <div class="cols">
+        <div class="card is-was reveal">
+          <h3>A website that mentions climate</h3>
+          <ul>
+            <li>Useful background, and only a hint</li>
+            <li>A quiet website can still be the right company</li>
+            <li>It does not say why to write this week</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>A company that just changed</h3>
+          <ul>
+            <li>They are hiring</li>
+            <li>They have just raised money</li>
+            <li>They have launched something new</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note reveal">A recent change gives staff a reason to write now.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s18" data-notes="Say where a found person would go. They would appear in the outreach list staff already use, become a possible partner, and get a draft email. Staff still choose who to contact. This would not be a separate tool.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 3 · What comes next <span class="idx">Where it goes</span></p>
+      <h2 class="reveal">New contacts would go into the outreach list staff already use</h2>
+      <div class="path reveal">
+        <div class="step"><b>1. Person found</b><span>Name, role, and email</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>2. Outreach list</b><span>Where staff already keep companies</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>3. Possible partner</b><span>Staff decide to pursue them</span></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><b>4. Draft email</b><span>A person reviews and sends it</span></div>
+      </div>
+      <p class="lede reveal">This would join the work staff already do. Staff still choose who to write to.</p>
+    </div>
+  </section>
+
+  <section class="slide slide--deep" id="s19" data-notes="Close by repeating the three parts in plain language, then stop. We left Zoho. Staff and partners can run the work in our own system. Next, we want to find the right person to contact. Do not add dates.">
+    <canvas class="contour" data-contour="ridge" aria-hidden="true"></canvas>
+    <div class="inner">
+      <p class="eyebrow reveal">Close</p>
+      <h2 class="reveal">We left Zoho.<br>We can run a partnership in our own system.<br><span class="accent-text">Next, we find the right person to contact.</span></h2>
+    </div>
+  </section>
+
+</div>
+
+<aside class="notes" id="notes" aria-live="polite">
+  <p class="k" id="notes-k">Speaker notes</p>
+  <p id="notes-body"></p>
+</aside>
+
+<script>
+  const deck = document.getElementById("deck");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const dots = Array.from(document.querySelectorAll(".navdots a"));
+  const notesBody = document.getElementById("notes-body");
+  const notesK = document.getElementById("notes-k");
+
+  function currentIndex() {
+    const y = deck.scrollTop + deck.clientHeight * 0.4;
+    let idx = 0;
+    slides.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+    return idx;
+  }
+
+  function showNotes() {
+    const i = currentIndex();
+    notesK.textContent = "Speaker notes · slide " + (i + 1) + " of " + slides.length;
+    notesBody.textContent = slides[i].dataset.notes || "";
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.12, root: deck });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = (Math.min(i % 6, 5) * 55) + "ms";
+    io.observe(el);
+  });
+
+  const navIo = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const idx = slides.indexOf(e.target);
+      dots.forEach((d) => d.classList.toggle("active", Number(d.dataset.dot) === idx));
+      if (document.body.classList.contains("show-notes")) showNotes();
+    });
+  }, { threshold: 0.55, root: deck });
+  slides.forEach((s) => navIo.observe(s));
+
+  function go(delta) {
+    const next = Math.max(0, Math.min(slides.length - 1, currentIndex() + delta));
+    slides[next].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "n" || e.key === "N") {
+      document.body.classList.toggle("show-notes");
+      showNotes();
+      return;
+    }
+    if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+      e.preventDefault();
+      go(1);
+    }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "PageUp") {
+      e.preventDefault();
+      go(-1);
+    }
+    if (e.key === "Home") { e.preventDefault(); slides[0].scrollIntoView({ behavior: "smooth" }); }
+    if (e.key === "End") { e.preventDefault(); slides[slides.length - 1].scrollIntoView({ behavior: "smooth" }); }
+  });
+
+  function drawContour(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(74,140,95,0.55)";
+    ctx.lineWidth = 1;
+    const mode = canvas.dataset.contour;
+    const cx = mode === "rings" ? w * 0.78 : w * 0.5;
+    const cy = mode === "rings" ? h * 0.32 : h * 0.62;
+    const rings = 26;
+    for (let r = 1; r <= rings; r++) {
+      ctx.beginPath();
+      const baseR = r * (Math.max(w, h) / rings) * 0.62;
+      for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.06) {
+        const wob = Math.sin(a * 3 + r * 0.5) * (8 + r * 1.6)
+                  + Math.sin(a * 5 - r * 0.3) * (4 + r * 0.7);
+        const rr = baseR + wob;
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr * 0.78;
+        if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.globalAlpha = 0.25 + (r / rings) * 0.6;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function renderAll() { document.querySelectorAll(".contour").forEach(drawContour); }
+  renderAll();
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+</script>
+</body>
+</html>
