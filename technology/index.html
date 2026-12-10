@@ -309,16 +309,18 @@
   <a href="#s7" data-dot="7" aria-label="Leads and outreach"></a>
   <a href="#s8" data-dot="8" aria-label="Agreements"></a>
   <a href="#s9" data-dot="9" aria-label="How trees arrive"></a>
-  <a href="#s10" data-dot="10" aria-label="Campaigns and fundraisers"></a>
-  <a href="#s11" data-dot="11" aria-label="Gifting and certificates"></a>
-  <a href="#s12" data-dot="12" aria-label="The partner site"></a>
-  <a href="#s13" data-dot="13" aria-label="Staff tools"></a>
-  <a href="#s14" data-dot="14" aria-label="What comes next"></a>
-  <a href="#s15" data-dot="15" aria-label="Finding companies today"></a>
-  <a href="#s16" data-dot="16" aria-label="Finding the right person"></a>
-  <a href="#s17" data-dot="17" aria-label="When to write"></a>
-  <a href="#s18" data-dot="18" aria-label="Where new contacts go"></a>
-  <a href="#s19" data-dot="19" aria-label="Close"></a>
+  <a href="#s9b" data-dot="10" aria-label="Shopify"></a>
+  <a href="#s9c" data-dot="11" aria-label="Public APIs"></a>
+  <a href="#s10" data-dot="12" aria-label="Campaigns and fundraisers"></a>
+  <a href="#s11" data-dot="13" aria-label="Gifting and certificates"></a>
+  <a href="#s12" data-dot="14" aria-label="The partner site"></a>
+  <a href="#s13" data-dot="15" aria-label="Staff tools"></a>
+  <a href="#s14" data-dot="16" aria-label="What comes next"></a>
+  <a href="#s15" data-dot="17" aria-label="Finding companies today"></a>
+  <a href="#s16" data-dot="18" aria-label="Finding the right person"></a>
+  <a href="#s17" data-dot="19" aria-label="When to write"></a>
+  <a href="#s18" data-dot="20" aria-label="Where new contacts go"></a>
+  <a href="#s19" data-dot="21" aria-label="Close"></a>
 </nav>
 
 <p class="hint">N · speaker notes</p>
@@ -341,7 +343,7 @@
       <h2 class="reveal">What this update covers</h2>
       <ol class="agenda reveal">
         <li><span class="n">1</span><div><b>Why we left Zoho</b><span>Partner information lived in Zoho, and setting up a partner was slow and easy to get wrong.</span></div></li>
-        <li><span class="n">2</span><div><b>What we have built</b><span>Agreements, campaigns, fundraisers, gifting, certificates, the partner site, and the staff tools around them.</span></div></li>
+        <li><span class="n">2</span><div><b>What we have built</b><span>Agreements, campaigns, fundraisers, gifting, certificates, Shopify, public APIs, the partner site, and the staff tools around them.</span></div></li>
         <li><span class="n">3</span><div><b>What comes next</b><span>We can find a company today. Next, we want to find the right person to contact, and know when to write.</span></div></li>
       </ol>
     </div>
@@ -436,7 +438,7 @@
     </div>
   </section>
 
-  <section class="slide" id="s6" data-notes="This is the map. Name each item, then the following slides explain them. Do not skip agreements, campaigns, fundraisers, or gifting if someone asks what was built.">
+  <section class="slide" id="s6" data-notes="This is the map. Name each item, then the following slides explain them. Do not skip agreements, campaigns, fundraisers, gifting, Shopify, or the public APIs if someone asks what was built.">
     <div class="inner">
       <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">The map</span></p>
       <h2 class="reveal">These are the tools staff and partners use now</h2>
@@ -450,6 +452,8 @@
         <div class="card reveal"><h3>Certificates</h3><p>A partner can issue a PDF that uses trees they already have.</p></div>
         <div class="card reveal"><h3>Partner site</h3><p>Our Forest, Learning Centre, Marketing Assets, and organization settings.</p></div>
         <div class="card reveal"><h3>Staff follow-up</h3><p>Tasks, meetings, email templates, files, forests, and programs.</p></div>
+        <div class="card reveal"><h3>Shopify</h3><p>A store can add trees when a customer buys, including on the cart, product page, and Point of Sale.</p></div>
+        <div class="card reveal"><h3>Public APIs</h3><p>Other systems can send trees, and public pages can open without a staff login.</p></div>
       </div>
     </div>
   </section>
@@ -521,6 +525,49 @@
         </div>
       </div>
       <p class="note reveal">One account should use one of these ways of adding trees, so the partner is not charged twice.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="s9b" data-notes="Shopify is a store connection. The merchant installs the app and signs in to the Smart Forest Portal to link the store. A technical user can paste an API key under Advanced. Trees can appear on the product page, in the cart, and in Point of Sale. An order records the trees for that partner, and Shopify charges the store for them. A refund can reverse those trees. The store stays on Shopify.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Shopify</span></p>
+      <h2 class="reveal">A Shopify store can add trees when a customer buys</h2>
+      <p class="lede reveal">The store stays on Shopify. The trees are recorded against the partner, and Shopify charges the store.</p>
+      <div class="cols three">
+        <div class="card reveal">
+          <h3>Connect the store</h3>
+          <p>The merchant installs the app and signs in to the Smart Forest Portal to link the store.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Show it in the store</h3>
+          <p>Trees can appear on the product page, in the cart, and in Point of Sale.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Record the order</h3>
+          <p>An order adds the trees for that partner. A refund can reverse them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="s9c" data-notes="Public APIs let another system talk to ours at api.canadasforesttrust.ca. A partner admin can create a key in settings for a custom integration. That system can send a tree contribution. Shopify uses the public API with its own key. Public pages load a campaign, a fundraiser, a gift card, an agreement to sign, a certificate form, or a sales report without a staff login. A published forest dashboard can be shown on another site.">
+    <div class="inner">
+      <p class="eyebrow reveal">Part 2 · What we have built <span class="idx">Public APIs</span></p>
+      <h2 class="reveal">Public APIs let other systems send trees, and let public pages open without a staff login</h2>
+      <div class="cols three">
+        <div class="card reveal">
+          <h3>Send trees</h3>
+          <p>A partner can create a key for a custom system. That system can send a tree contribution. Shopify uses this public API.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Open a public page</h3>
+          <p>A campaign, fundraiser, gift card, agreement signature, certificate, or sales report can open from a link.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Show impact elsewhere</h3>
+          <p>A published forest dashboard can appear on another site, so the partner can show progress outside our pages.</p>
+        </div>
+      </div>
     </div>
   </section>
 
