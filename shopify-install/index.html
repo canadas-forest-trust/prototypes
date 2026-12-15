@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify install · apply then approve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #f7f5ef;
+    --panel: #fffcf7;
+    --inset: #f3f0e8;
+    --ink: #17150f;
+    --ink-soft: #3a352b;
+    --muted: #8c8676;
+    --accent: #1b6a3e;
+    --accent-strong: #16482a;
+    --hairline: #e2ddd0;
+    --field: #d9d3c5;
+    --danger: #b4453a;
+    --shopify: #008060;
+    --font: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .proto-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;
+    padding: 0.85rem 1.5rem; background: var(--panel); border-bottom: 1px solid var(--hairline);
+  }
+  .proto-bar .mark { font-weight: 700; letter-spacing: -0.03em; }
+  .proto-bar .mark em { font-style: normal; color: var(--accent); }
+  .proto-bar .hint { color: var(--muted); font-size: 13px; margin: 0; flex: 1 1 12rem; }
+  .roles { display: flex; border: 1px solid var(--ink); border-radius: 2px; overflow: hidden; }
+  .roles button {
+    border: 0; background: transparent; padding: 0.4rem 0.85rem; font-size: 13px; font-weight: 500;
+  }
+  .roles button + button { border-left: 1px solid var(--ink); }
+  .roles button.on { background: var(--accent); color: #f7f5ef; }
+  .reset {
+    border: 1px solid var(--hairline); background: transparent; padding: 0.4rem 0.75rem;
+    font-size: 13px; color: var(--ink-soft); border-radius: 2px;
+  }
+  .reset:hover { border-color: var(--ink); }
+  .stage { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  .stage-label {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    font-weight: 500; margin: 0 0 0.75rem;
+  }
+  .shopify-chrome {
+    background: #1a1a1a; color: #f6f6f7; border-radius: 10px 10px 0 0;
+    padding: 0.65rem 1rem; display: flex; align-items: center; gap: 0.75rem; font-size: 13px;
+  }
+  .shopify-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--shopify); flex-shrink: 0; }
+  .shopify-chrome .shop { font-family: var(--mono); font-size: 12px; color: #b5b5b5; margin-left: auto; }
+  .app-frame {
+    background: var(--panel); border: 1px solid var(--hairline); border-top: 0;
+    border-radius: 0 0 10px 10px; padding: 1.5rem 1.35rem 1.6rem; min-height: 320px;
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    color: var(--accent); margin: 0 0 0.45rem;
+  }
+  .eyebrow.muted { color: var(--muted); }
+  h1 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; }
+  .lede { margin: 0.55rem 0 0; color: var(--ink-soft); font-size: 14px; max-width: 34rem; }
+  .lede a { color: var(--accent); }
+  .stack { display: flex; flex-direction: column; gap: 1.15rem; margin-top: 1.35rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    border-radius: 2px; padding: 0.65rem 1rem; border: 1px solid var(--accent-strong);
+    background: var(--accent); color: #f7f5ef; font-weight: 600; font-size: 14px;
+  }
+  .btn:hover { background: var(--accent-strong); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.ghost {
+    background: transparent; color: var(--ink); border-color: var(--ink); font-weight: 500;
+  }
+  .btn.ghost:hover { background: var(--inset); }
+  .btn.link {
+    background: transparent; border: 0; color: var(--accent); padding: 0; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 2px;
+  }
+  .btn.row { align-self: flex-start; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+  details.advanced { color: var(--ink-soft); font-size: 14px; }
+  details.advanced summary { cursor: pointer; }
+  .advanced-body { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: end; }
+  .advanced-body .field { flex: 1 1 12rem; }
+  label.field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 13px; color: var(--ink-soft); }
+  label.field span { font-weight: 500; }
+  label.field input {
+    background: #fff; border: 1px solid var(--field); padding: 0.5rem 0.6rem; border-radius: 2px; width: 100%;
+  }
+  label.field input:disabled { background: var(--inset); color: var(--muted); }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .fields .wide { grid-column: 1 / -1; }
+  .note {
+    margin: 0; padding: 0.85rem 1rem; background: var(--inset); border: 1px solid var(--hairline);
+    font-size: 14px; color: var(--ink-soft); border-radius: 2px;
+  }
+  .note strong { color: var(--ink); font-weight: 600; }
+  .err { margin: 0; color: var(--danger); font-size: 13px; }
+  .connected {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.1rem 1.15rem; background: #e7f2ea; border: 1px solid #c5dfce; border-radius: 2px;
+  }
+  .connected .eyebrow { color: var(--accent-strong); }
+  .email-card {
+    background: #fff; border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(23, 21, 15, 0.06);
+  }
+  .email-meta {
+    padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--hairline); background: var(--inset);
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .email-meta div + div { margin-top: 0.25rem; }
+  .email-meta b { color: var(--ink); font-weight: 600; }
+  .email-body { padding: 1.25rem 1.15rem 1.4rem; }
+  .email-body h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+  .email-body p { margin: 0 0 0.75rem; color: var(--ink-soft); font-size: 14px; }
+  .email-body ul { margin: 0 0 1rem; padding-left: 1.15rem; color: var(--ink-soft); font-size: 14px; }
+  .email-body li + li { margin-top: 0.25rem; }
+  .portal-shell {
+    background: var(--canvas); border: 1px solid var(--hairline); border-radius: 10px; overflow: hidden;
+  }
+  .portal-header {
+    display: flex; justify-content: center; padding: 1rem; border-bottom: 1px solid var(--hairline);
+    background: var(--panel); font-weight: 700; letter-spacing: -0.03em;
+  }
+  .portal-header em { font-style: normal; color: var(--accent); }
+  .portal-main { padding: 2rem 1.35rem 2.25rem; max-width: 28rem; margin: 0 auto; }
+  .portal-main .eyebrow { color: var(--muted); }
+  .hidden { display: none !important; }
+  @media (max-width: 640px) {
+    .fields { grid-template-columns: 1fr; }
+    .fields .wide { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+  <header class="proto-bar">
+    <div class="mark">Canada's <em>Forest</em> Trust</div>
+    <p class="hint">Prototype — Shopify install: apply, then staff approve. State survives refresh.</p>
+    <div class="roles" role="group" aria-label="Role">
+      <button type="button" id="role-merchant" class="on">Merchant</button>
+      <button type="button" id="role-staff">Staff</button>
+    </div>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </header>
+
+  <div class="stage">
+    <!-- Merchant: embedded Shopify app -->
+    <section id="view-merchant">
+      <p class="stage-label">Embedded Shopify app</p>
+      <div class="shopify-chrome">
+        <span class="shopify-dot" aria-hidden="true"></span>
+        <span>Canada's Forest Trust</span>
+        <span class="shop" id="shop-label">maple-goods.myshopify.com</span>
+      </div>
+      <div class="app-frame" id="merchant-frame"></div>
+    </section>
+
+    <!-- Staff -->
+    <section id="view-staff" class="hidden">
+      <div id="staff-frame"></div>
+    </section>
+  </div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "cftc-shopify-install-proto-v1";
+  const SHOP = "maple-goods.myshopify.com";
+  const EXISTING_EMAIL = "ada@coolclimate.example";
+  const EXISTING_ORG = "Cool Climate Club Demo";
+
+  const defaultState = () => ({
+    role: "merchant",
+    status: "idle", // idle | apply | pending | connected | signin
+    organization: "",
+    contactName: "",
+    email: "",
+    phone: "",
+    connectedOrg: null,
+    approveUsed: false,
+    staffStep: "email", // email | approve | done | already
+    existingEmailBlock: false,
+  });
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return { ...defaultState(), ...JSON.parse(raw) };
+    } catch {
+      return defaultState();
+    }
+  }
+
+  function save(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  let state = load();
+
+  const el = {
+    roleMerchant: document.getElementById("role-merchant"),
+    roleStaff: document.getElementById("role-staff"),
+    reset: document.getElementById("reset"),
+    viewMerchant: document.getElementById("view-merchant"),
+    viewStaff: document.getElementById("view-staff"),
+    merchantFrame: document.getElementById("merchant-frame"),
+    staffFrame: document.getElementById("staff-frame"),
+  };
+
+  function setRole(role) {
+    state.role = role;
+    save(state);
+    render();
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderMerchantIdle() {
+    return `
+      <div class="eyebrow muted">Connect</div>
+      <h1>Connect to your Smart Forest™</h1>
+      <p class="lede">
+        Sign in with the same email you use for your
+        <a href="#" onclick="return false">Smart Forest Portal</a>.
+        We'll link this store automatically — no technical setup required.
+      </p>
+      <div class="stack">
+        <div class="actions">
+          <button type="button" class="btn" data-action="start-signin">Sign in to Smart Forest Portal</button>
+        </div>
+        <details class="advanced">
+          <summary>Advanced: paste an API key manually</summary>
+          <div class="advanced-body">
+            <label class="field">
+              <span>API key</span>
+              <input type="text" placeholder="64-character key" disabled value="" />
+            </label>
+            <button type="button" class="btn ghost" disabled>Connect with key</button>
+          </div>
+        </details>
+        <p class="lede" style="margin:0">
+          New customer?
+          <button type="button" class="btn link" data-action="start-apply">Apply for a Smart Forest™</button>
+        </p>
+      </div>
+    `;
+  }
+
+  function renderMerchantApply() {
+    const block = state.existingEmailBlock
+      ? `<p class="err" role="alert">That email already has a Smart Forest account. Sign in to connect this store instead of applying again.</p>
+         <div class="actions">
+           <button type="button" class="btn" data-action="start-signin">Sign in to Smart Forest Portal</button>
+           <button type="button" class="btn ghost" data-action="back-idle">Back</button>
+         </div>`
+      : `<div class="actions">
+           <button type="button" class="btn" data-action="submit-apply">Submit application</button>
+           <button type="button" class="btn ghost" data-action="back-idle">Cancel</button>
+         </div>`;
+
+    return `
+      <div class="eyebrow muted">Apply</div>
+      <h1>Apply for a Smart Forest™</h1>
+      <p class="lede">We'll review your application and email you when the store can go live. Tree contributions stay off until then.</p>
+      <form class="stack" id="apply-form" onsubmit="return false">
+        <div class="fields">
+          <label class="field wide">
+            <span>Shop</span>
+            <input type="text" disabled value="${escapeHtml(SHOP)}" />
+          </label>
+          <label class="field wide">
+            <span>Organization</span>
+            <input name="organization" required value="${escapeHtml(state.organization)}" placeholder="Maple Goods Inc." />
+          </label>
+          <label class="field">
+            <span>Contact name</span>
+            <input name="contactName" required value="${escapeHtml(state.contactName)}" placeholder="Jordan Lee" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" required value="${escapeHtml(state.email)}" placeholder="jordan@maplegoods.example" />
+          </label>
+          <label class="field wide">
+            <span>Phone <span style="font-weight:400;color:var(--muted)">(optional)</span></span>
+            <input name="phone" type="tel" value="${escapeHtml(state.phone)}" placeholder="+1 416 555 0100" />
+          </label>
+        </div>
+        <p class="note">Try <strong>${escapeHtml(EXISTING_EMAIL)}</strong> to see the existing-account path.</p>
+        ${block}
+      </form>
+    `;
+  }
+
+  function renderMerchantPending() {
+    return `
+      <div class="eyebrow muted">Connect</div>
+      <h1>Application received</h1>
+      <p class="lede">We'll email you when it's approved. This store will not record tree contributions until then.</p>
+      <div class="stack">
+        <p class="note">
+          Applied as <strong>${escapeHtml(state.organization || "—")}</strong>
+          · ${escapeHtml(state.email || "—")}
+        </p>
+        <div class="actions">
+          <button type="button" class="btn ghost" data-action="start-signin">Sign in to Smart Forest Portal</button>
+        </div>
+        <p class="lede" style="margin:0;font-size:13px;color:var(--muted)">
+          Already a partner? Sign in instead of waiting for a new account.
+        </p>
+      </div>
+    `;
+  }
+
+  function renderMerchantConnected() {
+    const org = state.connectedOrg || state.organization || "Smart Forest";
+    return `
+      <div class="connected">
+        <div>
+          <div class="eyebrow">Connected</div>
+          <div style="font-weight:600;font-size:1.05rem">${escapeHtml(org)}</div>
+          <p class="lede" style="margin:0.35rem 0 0;font-size:13px">Orders from ${escapeHtml(SHOP)} count toward this forest.</p>
+        </div>
+        <button type="button" class="btn ghost" data-action="disconnect">Disconnect</button>
+      </div>
+    `;
+  }
+
+  function renderMerchantSignin() {
+    return `
+      <div class="eyebrow muted">Store connection</div>
+      <h1>Connect your Smart Forest™</h1>
+      <p class="lede">Link <span style="font-family:var(--mono);font-size:13px;color:var(--ink)">${escapeHtml(SHOP)}</span> to your organization so tree contributions from your store count toward your forest.</p>
+      <div class="stack">
+        <p class="note">Connecting to <strong>${escapeHtml(EXISTING_ORG)}</strong>. (Prototype — no password.)</p>
+        <div class="actions">
+          <button type="button" class="btn" data-action="authorize">Authorize connection</button>
+          <button type="button" class="btn ghost" data-action="back-from-signin">Cancel</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMerchant() {
+    if (state.status === "connected") return renderMerchantConnected();
+    if (state.status === "signin") return renderMerchantSignin();
+    if (state.status === "pending") return renderMerchantPending();
+    if (state.status === "apply") return renderMerchantApply();
+    return renderMerchantIdle();
+  }
+
+  function renderStaffEmpty() {
+    return `
+      <p class="stage-label">Staff inbox</p>
+      <div class="email-card">
+        <div class="email-body">
+          <h2>No application yet</h2>
+          <p>Switch to Merchant, apply for a Smart Forest, then come back here to approve.</p>
+          <button type="button" class="btn" data-action="switch-merchant">Open merchant view</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStaffEmail() {
+    return `
+      <p class="stage-label">Staff email</p>
+      <div class="email-card">
+        <div class="email-meta">
+          <div><b>From:</b> CFT applications</div>
+          <div><b>To:</b> partnerships@canadasforesttrust.ca</div>
+          <div><b>Subject:</b> Shopify partner application — ${escapeHtml(state.organization)}</div>
+        </div>
+        <div class="email-body">
+          <h2>${escapeHtml(state.organization)} applied via Shopify</h2>
+          <p>Contact: ${escapeHtml(state.contactName)}${state.phone ? ` · ${escapeHtml(state.phone)}` : ""}</p>
+          <p>Email: ${escapeHtml(state.email)}</p>
+          <p>Shop: <span style="font-family:var(--mono);font-size:13px">${escapeHtml(SHOP)}</span></p>
+          <ul>
+            <li>Product line: Cool Climate Club</li>
+            <li>Source: shopify</li>
+          </ul>
+          <div class="actions">
+            <button type="button" class="btn" data-action="open-approve">Approve / publish</button>
+          </div>
+          <p class="lede" style="margin:1rem 0 0;font-size:13px;color:var(--muted)">
+            Prototype stand-in for the email + Slack links. No reject — leave pending if you do not want them live.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStaffApprove() {
+    return `
+      <p class="stage-label">Portal · /shopify/applications/approve</p>
+      <div class="portal-shell">
+        <div class="portal-header">Canada's <em>Forest</em> Trust</div>
+        <div class="portal-main">
+          <div class="eyebrow">Shopify application</div>
+          <h1>Approve this partner?</h1>
+          <p class="lede">
+            Creates the organization, forest, and admin for
+            <strong>${escapeHtml(state.organization)}</strong>
+            (${escapeHtml(state.email)}), enrolls Cool Climate Club, and lets the store claim its connection on next open.
+          </p>
+          <div class="stack">
+            <div class="actions">
+              <button type="button" class="btn" data-action="approve">Approve</button>
+              <button type="button" class="btn ghost" data-action="staff-back-email">Back to email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStaffDone() {
+    return `
+      <p class="stage-label">Portal · /shopify/applications/approve</p>
+      <div class="portal-shell">
+        <div class="portal-header">Canada's <em>Forest</em> Trust</div>
+        <div class="portal-main">
+          <div class="eyebrow">Approved</div>
+          <h1>Partner is live</h1>
+          <p class="lede">
+            <strong>${escapeHtml(state.organization)}</strong> can open the Shopify app to finish connecting.
+            A welcome email would go to ${escapeHtml(state.email)}.
+          </p>
+          <div class="stack">
+            <button type="button" class="btn" data-action="switch-merchant">View merchant app</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStaffAlready() {
+    return `
+      <p class="stage-label">Portal · /shopify/applications/approve</p>
+      <div class="portal-shell">
+        <div class="portal-header">Canada's <em>Forest</em> Trust</div>
+        <div class="portal-main">
+          <div class="eyebrow">Already used</div>
+          <h1>This approve link was already used</h1>
+          <p class="lede">${escapeHtml(state.organization)} is already approved and connected in this prototype.</p>
+          <div class="stack">
+            <button type="button" class="btn ghost" data-action="switch-merchant">View merchant app</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStaff() {
+    if (state.status !== "pending" && state.status !== "connected") {
+      return renderStaffEmpty();
+    }
+    if (state.staffStep === "done") return renderStaffDone();
+    if (state.staffStep === "already") return renderStaffAlready();
+    if (state.staffStep === "approve") return renderStaffApprove();
+    return renderStaffEmail();
+  }
+
+  function render() {
+    el.roleMerchant.classList.toggle("on", state.role === "merchant");
+    el.roleStaff.classList.toggle("on", state.role === "staff");
+    el.viewMerchant.classList.toggle("hidden", state.role !== "merchant");
+    el.viewStaff.classList.toggle("hidden", state.role !== "staff");
+
+    if (state.role === "merchant") {
+      // After staff approve, merchant lands connected (claim on reopen).
+      if (state.status === "pending" && state.approveUsed) {
+        state.status = "connected";
+        state.connectedOrg = state.organization;
+        save(state);
+      }
+      el.merchantFrame.innerHTML = renderMerchant();
+    } else {
+      el.staffFrame.innerHTML = renderStaff();
+    }
+  }
+
+  function readApplyForm() {
+    const form = document.getElementById("apply-form");
+    if (!form) return;
+    const data = new FormData(form);
+    state.organization = String(data.get("organization") || "").trim();
+    state.contactName = String(data.get("contactName") || "").trim();
+    state.email = String(data.get("email") || "").trim();
+    state.phone = String(data.get("phone") || "").trim();
+  }
+
+  function onAction(action) {
+    switch (action) {
+      case "start-apply":
+        state.status = "apply";
+        state.existingEmailBlock = false;
+        break;
+      case "back-idle":
+        state.status = "idle";
+        state.existingEmailBlock = false;
+        break;
+      case "submit-apply": {
+        readApplyForm();
+        if (!state.organization || !state.contactName || !state.email) return;
+        if (state.email.toLowerCase() === EXISTING_EMAIL) {
+          state.existingEmailBlock = true;
+          save(state);
+          render();
+          return;
+        }
+        state.existingEmailBlock = false;
+        state.status = "pending";
+        state.staffStep = "email";
+        state.approveUsed = false;
+        break;
+      }
+      case "start-signin":
+        state.status = "signin";
+        break;
+      case "back-from-signin":
+        if (state.connectedOrg || state.approveUsed) {
+          state.status = "connected";
+          if (!state.connectedOrg) state.connectedOrg = state.organization;
+        } else if (
+          state.contactName &&
+          state.organization &&
+          state.email &&
+          state.email.toLowerCase() !== EXISTING_EMAIL
+        ) {
+          state.status = "pending";
+        } else {
+          state.status = "idle";
+        }
+        break;
+      case "authorize":
+        state.status = "connected";
+        state.connectedOrg = EXISTING_ORG;
+        break;
+      case "disconnect":
+        state.status = "idle";
+        state.connectedOrg = null;
+        state.organization = "";
+        state.contactName = "";
+        state.email = "";
+        state.phone = "";
+        state.approveUsed = false;
+        state.staffStep = "email";
+        state.existingEmailBlock = false;
+        break;
+      case "switch-merchant":
+        state.role = "merchant";
+        break;
+      case "open-approve":
+        if (state.approveUsed) state.staffStep = "already";
+        else state.staffStep = "approve";
+        break;
+      case "staff-back-email":
+        state.staffStep = "email";
+        break;
+      case "approve":
+        if (state.approveUsed) {
+          state.staffStep = "already";
+        } else {
+          state.approveUsed = true;
+          state.staffStep = "done";
+          // Claim happens when merchant reopens — keep status pending until role switch/render
+          if (state.status === "connected") {
+            /* already */
+          } else {
+            state.status = "pending";
+          }
+        }
+        break;
+      default:
+        return;
+    }
+    save(state);
+    render();
+  }
+
+  el.roleMerchant.addEventListener("click", () => setRole("merchant"));
+  el.roleStaff.addEventListener("click", () => setRole("staff"));
+  el.reset.addEventListener("click", () => {
+    state = defaultState();
+    save(state);
+    render();
+  });
+
+  document.body.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-action]");
+    if (!target) return;
+    event.preventDefault();
+    onAction(target.getAttribute("data-action"));
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
